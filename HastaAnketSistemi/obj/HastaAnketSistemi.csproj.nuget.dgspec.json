@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\busez\\OneDrive\\Desktop\\HastaAnketSistemi\\HastaAnketSistemi\\HastaAnketSistemi.csproj": {}
+    "C:\\Users\\busez\\Music\\Hasta-Memnuniyet-Anket-Sistemi-Staj-\\HastaAnketSistemi\\HastaAnketSistemi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\busez\\OneDrive\\Desktop\\HastaAnketSistemi\\HastaAnketSistemi\\HastaAnketSistemi.csproj": {
+    "C:\\Users\\busez\\Music\\Hasta-Memnuniyet-Anket-Sistemi-Staj-\\HastaAnketSistemi\\HastaAnketSistemi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\busez\\OneDrive\\Desktop\\HastaAnketSistemi\\HastaAnketSistemi\\HastaAnketSistemi.csproj",
+        "projectUniqueName": "C:\\Users\\busez\\Music\\Hasta-Memnuniyet-Anket-Sistemi-Staj-\\HastaAnketSistemi\\HastaAnketSistemi.csproj",
         "projectName": "HastaAnketSistemi",
-        "projectPath": "C:\\Users\\busez\\OneDrive\\Desktop\\HastaAnketSistemi\\HastaAnketSistemi\\HastaAnketSistemi.csproj",
+        "projectPath": "C:\\Users\\busez\\Music\\Hasta-Memnuniyet-Anket-Sistemi-Staj-\\HastaAnketSistemi\\HastaAnketSistemi.csproj",
         "packagesPath": "C:\\Users\\busez\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\busez\\OneDrive\\Desktop\\HastaAnketSistemi\\HastaAnketSistemi\\obj\\",
+        "outputPath": "C:\\Users\\busez\\Music\\Hasta-Memnuniyet-Anket-Sistemi-Staj-\\HastaAnketSistemi\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\busez\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -43,6 +43,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
