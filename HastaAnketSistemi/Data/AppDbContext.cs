@@ -12,7 +12,7 @@ namespace HastaAnketSistemi.Data
         }
 
         public DbSet<Department> Departments { get; set; }
-        public DbSet<Doctor> Doctors { get; set; }
+        public DbSet<Doctor> Doctors { get; set; } 
         public DbSet<Survey> Surveys { get; set; }
         public DbSet<Question> Questions { get; set; }
         public DbSet<QuestionOption> QuestionOptions { get; set; }

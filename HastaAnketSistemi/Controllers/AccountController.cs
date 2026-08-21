@@ -20,19 +20,29 @@ namespace HastaAnketSistemi.Controllers
             return View();
         }
 
-        [HttpPost]
-        public async Task<IActionResult> Login(string email, string password)
+       [HttpPost]
+public async Task<IActionResult> Login(string email, string password)
+{
+    var result = await _signInManager.PasswordSignInAsync(email, password, isPersistent: false, lockoutOnFailure: false);
+
+    if (result.Succeeded)
+    {
+        var user = await _userManager.FindByEmailAsync(email);
+        if (user != null && await _userManager.IsInRoleAsync(user, "Admin"))
         {
-            var result = await _signInManager.PasswordSignInAsync(email, password, isPersistent: false, lockoutOnFailure: false);
-
-            if (result.Succeeded)
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
-            ViewBag.Error = "E-posta veya şifre hatalı.";
-            return View();
+            return RedirectToAction("Index", "Admin");
         }
+        if (user != null && await _userManager.IsInRoleAsync(user, "Doktor"))
+        {
+            return RedirectToAction("Index", "Doktor"); // henüz yazmadık, birazdan yazacağız
+        }
+
+        return RedirectToAction("Index", "Home");
+    }
+
+    ViewBag.Error = "E-posta veya şifre hatalı.";
+    return View();
+}
 
         [HttpPost]
         public async Task<IActionResult> Logout()

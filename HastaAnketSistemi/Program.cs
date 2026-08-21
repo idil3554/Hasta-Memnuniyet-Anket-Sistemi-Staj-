@@ -19,6 +19,11 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 })
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
+    builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/Login";
+});
 
 var app = builder.Build();
 
@@ -48,7 +53,7 @@ using (var scope = app.Services.CreateScope())
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
 
-    string[] roles = { "Admin", "Doktor" };
+    string[] roles = { "Admin", "Doktor", "Hasta" };
     foreach (var role in roles)
     {
         if (!await roleManager.RoleExistsAsync(role))
@@ -71,6 +76,21 @@ using (var scope = app.Services.CreateScope())
         await userManager.CreateAsync(adminUser, adminPassword);
         await userManager.AddToRoleAsync(adminUser, "Admin");
     }
-}
 
+
+    string doktorEmail = "doktor@anket.com";
+    string doktorPassword = "Doktor123";
+
+        if (await userManager.FindByEmailAsync(doktorEmail) == null)
+    {
+        var doktorUser = new IdentityUser
+        {
+            UserName = doktorEmail,
+            Email = doktorEmail,
+            EmailConfirmed = true
+        };
+        await userManager.CreateAsync(doktorUser, doktorPassword);
+        await userManager.AddToRoleAsync(doktorUser, "Doktor");
+    }
+}
 app.Run();
