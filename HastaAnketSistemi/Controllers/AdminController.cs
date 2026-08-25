@@ -253,6 +253,80 @@ public async Task<IActionResult> Hastalar()
 
     return View(patients);
 }
+// ---- ANKET DÜZENLE / SİL ----
+
+[HttpPost]
+public async Task<IActionResult> DeleteSurvey(int id)
+{
+    var survey = await _context.Surveys.FindAsync(id);
+    if (survey != null)
+    {
+        _context.Surveys.Remove(survey); // ilişkili sorular/cevaplar da otomatik silinir (cascade)
+        await _context.SaveChangesAsync();
+    }
+    return RedirectToAction("Surveys");
+}
+
+[HttpGet]
+public async Task<IActionResult> EditSurvey(int id)
+{
+    var survey = await _context.Surveys.FindAsync(id);
+    if (survey == null) return NotFound();
+
+    ViewBag.Departments = await _context.Departments.ToListAsync();
+    return View(survey);
+}
+
+[HttpPost]
+public async Task<IActionResult> EditSurvey(int id, string title, string description, int departmentId, bool isActive)
+{
+    var survey = await _context.Surveys.FindAsync(id);
+    if (survey == null) return NotFound();
+
+    survey.Title = title;
+    survey.Description = description;
+    survey.DepartmentId = departmentId;
+    survey.IsActive = isActive;
+
+    await _context.SaveChangesAsync();
+    return RedirectToAction("Surveys");
+}
+
+// ---- SORU DÜZENLE / SİL ----
+
+[HttpPost]
+public async Task<IActionResult> DeleteQuestion(int id, int surveyId)
+{
+    var question = await _context.Questions.FindAsync(id);
+    if (question != null)
+    {
+        _context.Questions.Remove(question);
+        await _context.SaveChangesAsync();
+    }
+    return RedirectToAction("SurveyDetail", new { id = surveyId });
+}
+
+[HttpGet]
+public async Task<IActionResult> EditQuestion(int id)
+{
+    var question = await _context.Questions.FindAsync(id);
+    if (question == null) return NotFound();
+    return View(question);
+}
+
+[HttpPost]
+public async Task<IActionResult> EditQuestion(int id, string text, QuestionType type, bool isRequired)
+{
+    var question = await _context.Questions.FindAsync(id);
+    if (question == null) return NotFound();
+
+    question.Text = text;
+    question.Type = type;
+    question.IsRequired = isRequired;
+
+    await _context.SaveChangesAsync();
+    return RedirectToAction("SurveyDetail", new { id = question.SurveyId });
+}
     }
     
 }

@@ -1,0 +1,29 @@
+@model HastaAnketSistemi.Models.Question
+
+@{
+    ViewData["Title"] = "Soru Düzenle";
+}
+
+<h2 class="mb-4">Soru Düzenle</h2>
+
+<form method="post" asp-action="EditQuestion" asp-route-id="@Model.Id" style="max-width:500px;">
+    <div class="mb-2">
+        <label class="form-label">Soru metni</label>
+        <input type="text" name="text" class="form-control" value="@Model.Text" required />
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Tip</label>
+        <select name="type" class="form-select" required>
+            <option value="Rating" selected="@(Model.Type == HastaAnketSistemi.Models.QuestionType.Rating)">Puanlama (1-10)</option>
+            <option value="Text" selected="@(Model.Type == HastaAnketSistemi.Models.QuestionType.Text)">Açık uçlu yorum</option>
+            <option value="MultipleChoice" selected="@(Model.Type == HastaAnketSistemi.Models.QuestionType.MultipleChoice)">Çoktan seçmeli</option>
+            <option value="YesNo" selected="@(Model.Type == HastaAnketSistemi.Models.QuestionType.YesNo)">Evet / Hayır</option>
+        </select>
+    </div>
+    <div class="mb-3 form-check">
+        <input type="checkbox" name="isRequired" value="true" class="form-check-input" checked="@Model.IsRequired" />
+        <label class="form-check-label">Zorunlu soru</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="SurveyDetail" asp-route-id="@Model.SurveyId" class="btn btn-secondary">Vazgeç</a>
+</form>

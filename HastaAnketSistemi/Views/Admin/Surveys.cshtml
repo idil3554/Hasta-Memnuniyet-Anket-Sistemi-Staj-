@@ -37,8 +37,12 @@
                 <td>@survey.Department?.Name</td>
                 <td>@(survey.IsActive ? "Aktif" : "Pasif")</td>
                 <td>
-                    <a class="btn btn-sm btn-secondary" asp-action="SurveyDetail" asp-route-id="@survey.Id">Soruları Yönet</a>
-                </td>
+    <a class="btn btn-sm btn-secondary" asp-action="SurveyDetail" asp-route-id="@survey.Id">Soruları Yönet</a>
+    <a class="btn btn-sm btn-outline-primary" asp-action="EditSurvey" asp-route-id="@survey.Id">Düzenle</a>
+    <form method="post" asp-action="DeleteSurvey" asp-route-id="@survey.Id" style="display:inline;" onsubmit="return confirm('Bu anketi silmek istediğinize emin misiniz? Tüm soruları ve yanıtları da silinecek.');">
+        <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+    </form>
+</td>
             </tr>
         }
     </tbody>
