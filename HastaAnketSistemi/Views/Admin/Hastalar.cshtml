@@ -1,0 +1,30 @@
+@model List<HastaAnketSistemi.Models.Patient>
+
+@{
+    ViewData["Title"] = "Hasta Listesi";
+}
+
+<h2 class="mb-4">Hasta Listesi</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Kayıt Tarihi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var patient in Model)
+        {
+            <tr>
+                <td>@patient.FullName</td>
+                <td>@patient.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p>Henüz kayıtlı hasta yok.</p>
+}

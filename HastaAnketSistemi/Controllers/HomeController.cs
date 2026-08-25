@@ -1,17 +1,21 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using HastaAnketSistemi.Models;
+using Microsoft.EntityFrameworkCore;
+using HastaAnketSistemi.Data;
 
 namespace HastaAnketSistemi.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly ILogger<HomeController> _logger;
+   private readonly ILogger<HomeController> _logger;
+private readonly AppDbContext _context;
 
-    public HomeController(ILogger<HomeController> logger)
-    {
-        _logger = logger;
-    }
+public HomeController(ILogger<HomeController> logger, AppDbContext context)
+{
+    _logger = logger;
+    _context = context;
+}
 
     public IActionResult Index()
     {
@@ -28,4 +32,9 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
+    public async Task<IActionResult> Doktorlarimiz()
+{
+    var doctors = await _context.Doctors.Include(d => d.Department).ToListAsync();
+    return View(doctors);
+}
 }

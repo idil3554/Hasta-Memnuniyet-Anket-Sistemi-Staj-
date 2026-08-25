@@ -1,0 +1,23 @@
+@model List<HastaAnketSistemi.Models.Doctor>
+
+@{
+    ViewData["Title"] = "Doktorlarımız";
+}
+
+<h2 class="mb-4">Doktorlarımız</h2>
+
+<div class="doctor-grid">
+    @foreach (var doc in Model)
+    {
+        <div class="doctor-card">
+            <div class="doctor-avatar">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="8" r="4" stroke="#1F6F63" stroke-width="1.7"/>
+                    <path d="M4 20C4 16.5 7.5 14 12 14C16.5 14 20 16.5 20 20" stroke="#1F6F63" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h4>@doc.FullName</h4>
+            <p class="text-muted">@doc.Department?.Name</p>
+        </div>
+    }
+</div>

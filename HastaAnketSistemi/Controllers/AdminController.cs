@@ -46,23 +46,29 @@ public async Task<IActionResult> AddDepartment(string name, string category)
 
         // ---- DOKTORLAR ----
 
-        public async Task<IActionResult> Doctors()
+   public async Task<IActionResult> Doctors(string? search)
 {
-    var doctors = await (
-        from d in _context.Doctors
-        join u in _context.Users on d.IdentityUserId equals u.Id into userJoin
-        from u in userJoin.DefaultIfEmpty()
-        select new DoctorViewModel
-        {
-            Id = d.Id,
-            FullName = d.FullName,
-            DepartmentName = d.Department != null ? d.Department.Name : "",
-            Email = u != null ? u.Email : "",
-            InitialPassword = d.InitialPassword
-        }
-    ).ToListAsync();
+    var query = from d in _context.Doctors
+                join u in _context.Users on d.IdentityUserId equals u.Id into userJoin
+                from u in userJoin.DefaultIfEmpty()
+                select new DoctorViewModel
+                {
+                    Id = d.Id,
+                    FullName = d.FullName,
+                    DepartmentName = d.Department != null ? d.Department.Name : "",
+                    Email = u != null ? u.Email : "",
+                    InitialPassword = d.InitialPassword
+                };
+
+    if (!string.IsNullOrWhiteSpace(search))
+    {
+        query = query.Where(d => d.FullName.Contains(search) || d.DepartmentName.Contains(search));
+    }
+
+    var doctors = await query.ToListAsync();
 
     ViewBag.Departments = await _context.Departments.ToListAsync();
+    ViewBag.Search = search;
     return View(doctors);
 }
 
@@ -237,6 +243,15 @@ public IActionResult QrKodResmi()
     byte[] qrCodeBytes = qrCode.GetGraphic(20);
 
     return File(qrCodeBytes, "image/png");
+}
+
+public async Task<IActionResult> Hastalar()
+{
+    var patients = await _context.Patients
+        .OrderByDescending(p => p.CreatedAt)
+        .ToListAsync();
+
+    return View(patients);
 }
     }
     

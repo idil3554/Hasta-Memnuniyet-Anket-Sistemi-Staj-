@@ -31,16 +31,23 @@
     <thead>
         <tr><th>Doktor</th><th>Ortalama Puan</th><th>Yanıt Sayısı</th></tr>
     </thead>
-    <tbody>
-        @foreach (var doc in doktorBazliSonuclar)
-        {
-            <tr>
-                <td>@doc.DoktorAdi</td>
-                <td><strong>@doc.Ortalama.ToString("0.0")</strong> / 10</td>
-                <td>@doc.YanitSayisi</td>
-            </tr>
-        }
-    </tbody>
+   <tbody>
+    @foreach (var doc in doktorBazliSonuclar)
+    {
+        var rowClass = doc.Ortalama < 5 ? "table-danger" : "";
+        <tr class="@rowClass">
+            <td>
+                @doc.DoktorAdi
+                @if (doc.Ortalama < 5)
+                {
+                    <span class="badge bg-danger ms-2">Düşük Puan</span>
+                }
+            </td>
+            <td><strong>@doc.Ortalama.ToString("0.0")</strong> / 10</td>
+            <td>@doc.YanitSayisi</td>
+        </tr>
+    }
+</tbody>
 </table>
 
 <h4 class="mt-4">Yorumlar</h4>

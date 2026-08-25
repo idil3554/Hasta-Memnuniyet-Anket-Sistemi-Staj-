@@ -13,11 +13,11 @@
     <form method="post" asp-action="Login">
         <div class="mb-3">
             <label class="form-label">E-posta</label>
-            <input type="email" name="email" class="form-control" required />
+            <input type="email" name="email" class="form-control" autocomplete="username" required />
         </div>
         <div class="mb-3">
             <label class="form-label">Şifre</label>
-            <input type="password" name="password" class="form-control" required />
+            <input type="password" name="password" class="form-control" autocomplete="current-password" required />
         </div>
         <button type="submit" class="btn btn-primary">Giriş Yap</button>
     </form>
