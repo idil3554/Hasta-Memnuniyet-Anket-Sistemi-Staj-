@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using HastaAnketSistemi.Data;
+using HastaAnketSistemi.Models;
 using Microsoft.AspNetCore.Identity;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -81,7 +83,7 @@ using (var scope = app.Services.CreateScope())
     string doktorEmail = "doktor@anket.com";
     string doktorPassword = "Doktor123";
 
-        if (await userManager.FindByEmailAsync(doktorEmail) == null)
+    if (await userManager.FindByEmailAsync(doktorEmail) == null)
     {
         var doktorUser = new IdentityUser
         {
@@ -91,6 +93,68 @@ using (var scope = app.Services.CreateScope())
         };
         await userManager.CreateAsync(doktorUser, doktorPassword);
         await userManager.AddToRoleAsync(doktorUser, "Doktor");
+    }
+
+    // ---- Doktorlar (toplu, giriş hesaplı) ----
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+    if (!dbContext.Doctors.Any())
+    {
+        var departmentIds = dbContext.Departments.Select(d => d.Id).ToList();
+
+        if (departmentIds.Any())
+        {
+            var firstNames = new[]
+            {
+                "Ahmet", "Mehmet", "Ayşe", "Fatma", "Ali", "Zeynep", "Mustafa", "Elif",
+                "Hüseyin", "Hatice", "İbrahim", "Emine", "Hasan", "Merve", "Osman", "Esra",
+                "Yusuf", "Büşra", "Murat", "Selin"
+            };
+
+            var lastNames = new[]
+            {
+                "Yılmaz", "Kaya", "Demir", "Şahin", "Çelik", "Yıldız", "Aydın", "Öztürk",
+                "Arslan", "Doğan", "Kılıç", "Aslan", "Çetin", "Kara", "Koç", "Kurt",
+                "Özdemir", "Şimşek", "Polat", "Yıldırım"
+            };
+
+            var random = new Random();
+            int doctorCount = 60;
+
+            for (int i = 1; i <= doctorCount; i++)
+            {
+                string ad = firstNames[random.Next(firstNames.Length)];
+                string soyad = lastNames[random.Next(lastNames.Length)];
+                string fullName = $"Dr. {ad} {soyad}";
+                int deptId = departmentIds[(i - 1) % departmentIds.Count];
+
+                string email = $"doktor{i}@hastane.local";
+                string password = "Doktor1234";
+
+                var identityUser = new IdentityUser
+                {
+                    UserName = email,
+                    Email = email,
+                    EmailConfirmed = true
+                };
+
+                var result = await userManager.CreateAsync(identityUser, password);
+                if (result.Succeeded)
+                {
+                    await userManager.AddToRoleAsync(identityUser, "Doktor");
+
+                dbContext.Doctors.Add(new Doctor
+{
+    FullName = fullName,
+    DepartmentId = deptId,
+    IdentityUserId = identityUser.Id,
+    InitialPassword = password
+});
+                }
+            }
+
+            await dbContext.SaveChangesAsync();
+        }
     }
 }
 app.Run();

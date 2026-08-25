@@ -1,14 +1,243 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using HastaAnketSistemi.Data;
+using HastaAnketSistemi.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace HastaAnketSistemi.Controllers
 {
     [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
+        private readonly AppDbContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
+
+        public AdminController(AppDbContext context, UserManager<IdentityUser> userManager)
+{
+    _context = context;
+    _userManager = userManager;
+}
+
         public IActionResult Index()
         {
             return View();
         }
+
+        // ---- BÖLÜMLER ----
+
+      public async Task<IActionResult> Departments(string? lastCategory)
+{
+    var departments = await _context.Departments.ToListAsync();
+    ViewBag.LastCategory = lastCategory;
+    return View(departments);
+}
+
+[HttpPost]
+public async Task<IActionResult> AddDepartment(string name, string category)
+{
+    if (!string.IsNullOrWhiteSpace(name))
+    {
+        _context.Departments.Add(new Department { Name = name, Category = category });
+        await _context.SaveChangesAsync();
     }
+    return RedirectToAction("Departments", new { lastCategory = category });
+}
+
+        // ---- DOKTORLAR ----
+
+        public async Task<IActionResult> Doctors()
+{
+    var doctors = await (
+        from d in _context.Doctors
+        join u in _context.Users on d.IdentityUserId equals u.Id into userJoin
+        from u in userJoin.DefaultIfEmpty()
+        select new DoctorViewModel
+        {
+            Id = d.Id,
+            FullName = d.FullName,
+            DepartmentName = d.Department != null ? d.Department.Name : "",
+            Email = u != null ? u.Email : "",
+            InitialPassword = d.InitialPassword
+        }
+    ).ToListAsync();
+
+    ViewBag.Departments = await _context.Departments.ToListAsync();
+    return View(doctors);
+}
+
+       [HttpPost]
+public async Task<IActionResult> AddDoctor(string fullName, int departmentId, string email, string password)
+{
+    if (!string.IsNullOrWhiteSpace(fullName) && !string.IsNullOrWhiteSpace(email) && !string.IsNullOrWhiteSpace(password))
+    {
+        var existing = await _userManager.FindByEmailAsync(email);
+        if (existing == null)
+        {
+            var identityUser = new IdentityUser
+            {
+                UserName = email,
+                Email = email,
+                EmailConfirmed = true
+            };
+
+            var result = await _userManager.CreateAsync(identityUser, password);
+            if (result.Succeeded)
+            {
+                await _userManager.AddToRoleAsync(identityUser, "Doktor");
+
+                _context.Doctors.Add(new Doctor
+                {
+                    FullName = fullName,
+                    DepartmentId = departmentId,
+                    IdentityUserId = identityUser.Id,
+                    InitialPassword = password
+                });
+                await _context.SaveChangesAsync();
+            }
+        }
+    }
+    return RedirectToAction("Doctors");
+}
+// ---- ANKETLER ----
+
+public async Task<IActionResult> Surveys()
+{
+    var surveys = await _context.Surveys.Include(s => s.Department).ToListAsync();
+    ViewBag.Departments = await _context.Departments.ToListAsync();
+    return View(surveys);
+}
+
+[HttpPost]
+public async Task<IActionResult> AddSurvey(string title, string description, int departmentId)
+{
+    if (!string.IsNullOrWhiteSpace(title))
+    {
+        _context.Surveys.Add(new Survey
+        {
+            Title = title,
+            Description = description,
+            DepartmentId = departmentId,
+            IsActive = true
+        });
+        await _context.SaveChangesAsync();
+    }
+    return RedirectToAction("Surveys");
+}
+
+public async Task<IActionResult> SurveyDetail(int id)
+{
+    var survey = await _context.Surveys
+        .Include(s => s.Questions)
+        .FirstOrDefaultAsync(s => s.Id == id);
+
+    if (survey == null) return NotFound();
+
+    return View(survey);
+}
+
+[HttpPost]
+public async Task<IActionResult> AddQuestion(int surveyId, string text, QuestionType type, bool isRequired)
+{
+    var maxOrder = await _context.Questions
+        .Where(q => q.SurveyId == surveyId)
+        .Select(q => (int?)q.OrderIndex)
+        .MaxAsync() ?? 0;
+
+    _context.Questions.Add(new Question
+    {
+        SurveyId = surveyId,
+        Text = text,
+        Type = type,
+        IsRequired = isRequired,
+        OrderIndex = maxOrder + 1
+    });
+    await _context.SaveChangesAsync();
+
+    return RedirectToAction("SurveyDetail", new { id = surveyId });
+}
+
+public async Task<IActionResult> Sonuclar()
+{
+    var questions = await _context.Questions
+        .Include(q => q.Survey)
+        .OrderBy(q => q.OrderIndex)
+        .ToListAsync();
+
+    var ratingQuestions = questions.Where(q => q.Type == QuestionType.Rating).ToList();
+    var textQuestions = questions.Where(q => q.Type == QuestionType.Text).ToList();
+
+    // Genel ortalamalar (her puanlama sorusu için)
+    var genelOrtalamalar = new List<(string SoruMetni, double Ortalama, int YanitSayisi)>();
+    foreach (var q in ratingQuestions)
+    {
+        var values = await _context.Answers
+            .Where(a => a.QuestionId == q.Id && a.RatingValue != null)
+            .Select(a => a.RatingValue!.Value)
+            .ToListAsync();
+
+        genelOrtalamalar.Add((q.Text, values.Any() ? values.Average() : 0, values.Count));
+    }
+
+    // Doktor bazlı ortalamalar
+    var doctorStats = await (
+        from resp in _context.SurveyResponses
+        where resp.DoctorId != null
+        join doc in _context.Doctors on resp.DoctorId equals doc.Id
+        select new { resp.Id, resp.DoctorId, DoctorName = doc.FullName }
+    ).Distinct().ToListAsync();
+
+    var doktorBazliSonuclar = new List<(string DoktorAdi, double Ortalama, int YanitSayisi)>();
+    foreach (var grp in doctorStats.GroupBy(d => new { d.DoctorId, d.DoctorName }))
+    {
+        var responseIds = grp.Select(g => g.Id).ToList();
+
+        var values = await _context.Answers
+            .Where(a => responseIds.Contains(a.SurveyResponseId)
+                     && a.RatingValue != null
+                     && ratingQuestions.Select(q => q.Id).Contains(a.QuestionId))
+            .Select(a => a.RatingValue!.Value)
+            .ToListAsync();
+
+        doktorBazliSonuclar.Add((grp.Key.DoctorName, values.Any() ? values.Average() : 0, responseIds.Count));
+    }
+
+    // Yorumlar (açık uçlu cevaplar)
+    var yorumlar = new List<string>();
+    foreach (var q in textQuestions)
+    {
+        var texts = await _context.Answers
+            .Where(a => a.QuestionId == q.Id && a.TextValue != null && a.TextValue != "")
+            .Select(a => a.TextValue!)
+            .ToListAsync();
+        yorumlar.AddRange(texts);
+    }
+
+    ViewBag.GenelOrtalamalar = genelOrtalamalar;
+    ViewBag.DoktorBazliSonuclar = doktorBazliSonuclar.OrderByDescending(d => d.Ortalama).ToList();
+    ViewBag.Yorumlar = yorumlar;
+    ViewBag.ToplamYanitSayisi = await _context.SurveyResponses.CountAsync();
+
+    return View();
+}
+public IActionResult QrKod()
+{
+    string url = $"{Request.Scheme}://{Request.Host}/Anket/Doldur";
+    ViewBag.AnketUrl = url;
+    return View();
+}
+
+public IActionResult QrKodResmi()
+{
+    string url = $"{Request.Scheme}://{Request.Host}/Anket/Doldur";
+
+    using var qrGenerator = new QRCoder.QRCodeGenerator();
+    using var qrCodeData = qrGenerator.CreateQrCode(url, QRCoder.QRCodeGenerator.ECCLevel.Q);
+    var qrCode = new QRCoder.PngByteQRCode(qrCodeData);
+    byte[] qrCodeBytes = qrCode.GetGraphic(20);
+
+    return File(qrCodeBytes, "image/png");
+}
+    }
+    
 }

@@ -1,0 +1,45 @@
+@model List<HastaAnketSistemi.Models.Survey>
+
+@{
+    ViewData["Title"] = "Anketler";
+}
+
+<h2 class="mb-4">Anketler</h2>
+
+<form method="post" asp-action="AddSurvey" class="mb-4" style="max-width:500px;">
+    <div class="mb-2">
+        <input type="text" name="title" class="form-control" placeholder="Anket başlığı" required />
+    </div>
+    <div class="mb-2">
+        <input type="text" name="description" class="form-control" placeholder="Açıklama (opsiyonel)" />
+    </div>
+    <div class="mb-2">
+        <select name="departmentId" class="form-select" required>
+            <option value="">Bölüm seçin</option>
+            @foreach (var dept in (List<HastaAnketSistemi.Models.Department>)ViewBag.Departments)
+            {
+                <option value="@dept.Id">@dept.Name</option>
+            }
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Anket Oluştur</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Başlık</th><th>Bölüm</th><th>Durum</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var survey in Model)
+        {
+            <tr>
+                <td>@survey.Title</td>
+                <td>@survey.Department?.Name</td>
+                <td>@(survey.IsActive ? "Aktif" : "Pasif")</td>
+                <td>
+                    <a class="btn btn-sm btn-secondary" asp-action="SurveyDetail" asp-route-id="@survey.Id">Soruları Yönet</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,22 +1,127 @@
-html {
-  font-size: 14px;
+:root {
+  --color-primary: #1F6F63;
+  --color-primary-dark: #164F46;
+  --color-accent: #4FB3A3;
+  --color-bg: #F4FAF8;
+  --color-text: #1C2B27;
+  --color-card: #FFFFFF;
+  --color-border: #DCEAE6;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+html, body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+h1, h2, h3, h4 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-primary-dark);
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+/* Navbar */
+.navbar {
+  background-color: var(--color-card) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  box-shadow: 0 1px 3px rgba(31, 111, 99, 0.08) !important;
 }
 
-body {
-  margin-bottom: 60px;
+.navbar-brand {
+  font-weight: 800;
+  color: var(--color-primary-dark) !important;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--color-text) !important;
+}
+
+.nav-link:hover {
+  color: var(--color-primary) !important;
+}
+
+/* Butonlar */
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.55rem 1.3rem;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* Kartlar / tablolar */
+.table {
+  background-color: var(--color-card);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead {
+  background-color: var(--color-primary);
+}
+
+.table thead th {
+  color: #fff;
+  font-weight: 600;
+  border: none;
+}
+
+/* Form kutuları */
+.form-control, .form-select {
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  padding: 0.6rem 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 0.2rem rgba(79, 179, 163, 0.2);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+/* 1-10 Puanlama Kutucukları */
+.btn-check + label.btn {
+  border-radius: 8px;
+  min-width: 44px;
+  font-weight: 600;
+  border: 2px solid var(--color-border);
+  color: var(--color-text);
+  background-color: var(--color-card);
+  transition: all 0.15s ease;
+}
+
+.btn-check:checked + label.btn {
+  color: #fff;
+  border-color: transparent;
+}
+
+/* Puan aralığına göre renk (1-3 kırmızı, 4-6 turuncu, 7-10 yeşil) */
+.btn-check[value="1"]:checked + label, .btn-check[value="2"]:checked + label, .btn-check[value="3"]:checked + label {
+  background-color: #E0574C;
+}
+.btn-check[value="4"]:checked + label, .btn-check[value="5"]:checked + label, .btn-check[value="6"]:checked + label {
+  background-color: #E8A23D;
+}
+.btn-check[value="7"]:checked + label, .btn-check[value="8"]:checked + label, .btn-check[value="9"]:checked + label, .btn-check[value="10"]:checked + label {
+  background-color: var(--color-primary);
+}
+
+/* Anket doldurma sayfası için genel kart görünümü */
+.container {
+  max-width: 1100px;
 }

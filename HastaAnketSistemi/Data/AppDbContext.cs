@@ -18,5 +18,7 @@ namespace HastaAnketSistemi.Data
         public DbSet<QuestionOption> QuestionOptions { get; set; }
         public DbSet<SurveyResponse> SurveyResponses { get; set; }
         public DbSet<Answer> Answers { get; set; }
+
+        public DbSet<Patient> Patients { get; set; }
     }
 }

@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Anket Sonuçları";
+    var genelOrtalamalar = (List<(string SoruMetni, double Ortalama, int YanitSayisi)>)ViewBag.GenelOrtalamalar;
+    var doktorBazliSonuclar = (List<(string DoktorAdi, double Ortalama, int YanitSayisi)>)ViewBag.DoktorBazliSonuclar;
+    var yorumlar = (List<string>)ViewBag.Yorumlar;
+}
+
+<h2 class="mb-4">Anket Sonuçları</h2>
+
+<p class="text-muted">Toplam yanıt sayısı: <strong>@ViewBag.ToplamYanitSayisi</strong></p>
+
+<h4 class="mt-4">Genel Ortalamalar</h4>
+<table class="table table-striped" style="max-width:700px;">
+    <thead>
+        <tr><th>Soru</th><th>Ortalama Puan</th><th>Yanıt Sayısı</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in genelOrtalamalar)
+        {
+            <tr>
+                <td>@item.SoruMetni</td>
+                <td><strong>@item.Ortalama.ToString("0.0")</strong> / 10</td>
+                <td>@item.YanitSayisi</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4 class="mt-4">Doktor Bazlı Sonuçlar</h4>
+<table class="table table-striped" style="max-width:700px;">
+    <thead>
+        <tr><th>Doktor</th><th>Ortalama Puan</th><th>Yanıt Sayısı</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var doc in doktorBazliSonuclar)
+        {
+            <tr>
+                <td>@doc.DoktorAdi</td>
+                <td><strong>@doc.Ortalama.ToString("0.0")</strong> / 10</td>
+                <td>@doc.YanitSayisi</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4 class="mt-4">Yorumlar</h4>
+@if (yorumlar.Any())
+{
+    <ul class="list-group" style="max-width:700px;">
+        @foreach (var yorum in yorumlar)
+        {
+            <li class="list-group-item">@yorum</li>
+        }
+    </ul>
+}
+else
+{
+    <p class="text-muted">Henüz yorum yapılmamış.</p>
+}

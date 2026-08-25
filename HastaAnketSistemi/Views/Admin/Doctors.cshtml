@@ -1,0 +1,38 @@
+@model List<HastaAnketSistemi.Models.DoctorViewModel>
+
+@{
+    ViewData["Title"] = "Doktorlar";
+}
+
+<h2 class="mb-4">Doktorlar</h2>
+
+<form method="post" asp-action="AddDoctor" class="mb-4 d-flex gap-2 flex-wrap" style="max-width:800px;">
+    <input type="text" name="fullName" class="form-control" placeholder="Doktor adı soyadı" required style="max-width:200px;" />
+    <select name="departmentId" class="form-select" required style="max-width:200px;">
+        <option value="">Bölüm seçin</option>
+        @foreach (var dept in (List<HastaAnketSistemi.Models.Department>)ViewBag.Departments)
+        {
+            <option value="@dept.Id">@dept.Name</option>
+        }
+    </select>
+    <input type="email" name="email" class="form-control" placeholder="E-posta" required style="max-width:200px;" />
+    <input type="text" name="password" class="form-control" placeholder="Şifre" required style="max-width:150px;" />
+    <button type="submit" class="btn btn-primary">Ekle</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Doktor</th><th>Bölüm</th><th>E-posta</th><th>Şifre</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var doc in Model)
+        {
+            <tr>
+                <td>@doc.FullName</td>
+                <td>@doc.DepartmentName</td>
+                <td>@doc.Email</td>
+                <td>@doc.InitialPassword</td>
+            </tr>
+        }
+    </tbody>
+</table>

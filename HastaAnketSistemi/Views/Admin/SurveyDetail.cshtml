@@ -1,0 +1,49 @@
+@model HastaAnketSistemi.Models.Survey
+
+@{
+    ViewData["Title"] = "Anket Detayı";
+}
+
+<h2 class="mb-2">@Model.Title</h2>
+<p class="text-muted">@Model.Description</p>
+
+<h4 class="mt-4">Sorular</h4>
+
+<table class="table table-striped" style="max-width:700px;">
+    <thead>
+        <tr><th>#</th><th>Soru</th><th>Tip</th><th>Zorunlu</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var q in Model.Questions.OrderBy(q => q.OrderIndex))
+        {
+            <tr>
+                <td>@q.OrderIndex</td>
+                <td>@q.Text</td>
+                <td>@q.Type</td>
+                <td>@(q.IsRequired ? "Evet" : "Hayır")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4 class="mt-4">Yeni Soru Ekle</h4>
+
+<form method="post" asp-action="AddQuestion" style="max-width:500px;">
+    <input type="hidden" name="surveyId" value="@Model.Id" />
+    <div class="mb-2">
+        <input type="text" name="text" class="form-control" placeholder="Soru metni (örn. Doktorunuzu puanlayın)" required />
+    </div>
+    <div class="mb-2">
+        <select name="type" class="form-select" required>
+            <option value="Rating">Puanlama (1-10)</option>
+            <option value="Text">Açık uçlu yorum</option>
+            <option value="MultipleChoice">Çoktan seçmeli</option>
+            <option value="YesNo">Evet / Hayır</option>
+        </select>
+    </div>
+    <div class="mb-2 form-check">
+        <input type="checkbox" name="isRequired" value="true" class="form-check-input" checked />
+        <label class="form-check-label">Zorunlu soru</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Soru Ekle</button>
+</form>

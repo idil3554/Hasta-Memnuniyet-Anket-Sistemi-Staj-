@@ -30,12 +30,52 @@ build_property._RazorSourceGeneratorDebug =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Admin/Departments.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGVwYXJ0bWVudHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Admin/Doctors.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRG9jdG9ycy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Admin/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Admin/QrKod.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUXJLb2QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Admin/Sonuclar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cU29udWNsYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Admin/SurveyDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cU3VydmV5RGV0YWlsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Admin/Surveys.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cU3VydmV5cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Anket/Doldur.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQW5rZXRcRG9sZHVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Anket/Tesekkur.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQW5rZXRcVGVzZWtrdXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Doktor/HastaListesi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9rdG9yXEhhc3RhTGlzdGVzaS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Doktor/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9rdG9yXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Doktor/YeniHasta.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9rdG9yXFllbmlIYXN0YS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Home/Index.cshtml]

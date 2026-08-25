@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Yeni Hasta Ekle";
+}
+
+<div class="container" style="max-width:500px; margin-top:30px;">
+    <h2 class="mb-4">Yeni Hasta Ekle</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success">@ViewBag.Success</div>
+    }
+
+    <form method="post" asp-action="YeniHasta">
+        <div class="mb-3">
+            <label class="form-label">Ad Soyad</label>
+            <input type="text" name="fullName" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Kullanıcı Adı</label>
+            <input type="text" name="username" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Şifre</label>
+            <input type="password" name="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Hasta Oluştur</button>
+    </form>
+</div>

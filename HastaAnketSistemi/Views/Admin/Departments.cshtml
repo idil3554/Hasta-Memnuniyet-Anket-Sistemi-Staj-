@@ -1,0 +1,44 @@
+@model List<HastaAnketSistemi.Models.Department>
+
+@{
+    ViewData["Title"] = "Bölümler";
+    var kategoriler = new[] { "Poliklinik / Dahili", "Cerrahi", "Kadın / Çocuk", "Duyu Organları", "Destek / Diğer" };
+}
+
+<h2 class="mb-4">Bölümler</h2>
+
+<form method="post" asp-action="AddDepartment" class="mb-4 d-flex gap-2" style="max-width:600px;">
+    <input type="text" name="name" class="form-control" placeholder="Yeni bölüm adı" required />
+      <select name="category" class="form-select" required>
+        @foreach (var kategori in kategoriler)
+        {
+            if (kategori == (string)ViewBag.LastCategory)
+            {
+                <option value="@kategori" selected>@kategori</option>
+            }
+            else
+            {
+                <option value="@kategori">@kategori</option>
+            }
+        }
+    </select>
+    <button type="submit" class="btn btn-primary">Ekle</button>
+</form>
+
+@foreach (var grup in Model.GroupBy(d => d.Category))
+{
+    <h4 class="mt-4">@grup.Key</h4>
+    <table class="table table-striped" style="max-width:500px;">
+        <tbody>
+            @foreach (var dept in grup)
+            {
+                <tr><td>@dept.Name</td></tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (!Model.Any())
+{
+    <p>Henüz bölüm eklenmedi.</p>
+}

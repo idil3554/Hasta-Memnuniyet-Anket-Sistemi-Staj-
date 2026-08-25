@@ -268,3 +268,9 @@ C:\Users\busez\Music\Hasta-Memnuniyet-Anket-Sistemi-Staj-\HastaAnketSistemi\obj\
 C:\Users\busez\Music\Hasta-Memnuniyet-Anket-Sistemi-Staj-\HastaAnketSistemi\obj\Debug\net8.0\HastaAnketSistemi.genruntimeconfig.cache
 C:\Users\busez\Music\Hasta-Memnuniyet-Anket-Sistemi-Staj-\HastaAnketSistemi\obj\Debug\net8.0\ref\HastaAnketSistemi.dll
 C:\Users\busez\Music\Hasta-Memnuniyet-Anket-Sistemi-Staj-\HastaAnketSistemi\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\busez\Music\Hasta-Memnuniyet-Anket-Sistemi-Staj-\HastaAnketSistemi\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\busez\Music\Hasta-Memnuniyet-Anket-Sistemi-Staj-\HastaAnketSistemi\bin\Debug\net8.0\QRCoder.dll
+C:\Users\busez\Music\Hasta-Memnuniyet-Anket-Sistemi-Staj-\HastaAnketSistemi\bin\Debug\net8.0\System.Drawing.Common.dll
+C:\Users\busez\Music\Hasta-Memnuniyet-Anket-Sistemi-Staj-\HastaAnketSistemi\bin\Debug\net8.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\busez\Music\Hasta-Memnuniyet-Anket-Sistemi-Staj-\HastaAnketSistemi\bin\Debug\net8.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+C:\Users\busez\Music\Hasta-Memnuniyet-Anket-Sistemi-Staj-\HastaAnketSistemi\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
