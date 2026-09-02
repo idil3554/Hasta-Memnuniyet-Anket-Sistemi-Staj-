@@ -347,3 +347,103 @@ h1, h2, h3, h4 {
   font-size: 0.82rem;
   margin: 0;
 }
+/* Duyurular */
+.announcements-section {
+  max-width: 800px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+.announcement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.announcement-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.9rem 1.2rem;
+}
+
+.announcement-date {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-radius: 8px;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.announcement-day {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.announcement-month {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.announcement-title {
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+/* Admin Dashboard */
+.admin-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.1rem;
+  max-width: 1100px;
+}
+
+.admin-dash-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.4rem;
+  text-decoration: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.admin-dash-card:hover {
+  box-shadow: 0 4px 16px rgba(31, 111, 99, 0.12);
+  transform: translateY(-2px);
+}
+
+.admin-dash-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-dash-card h4 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+  color: var(--color-primary-dark);
+}
+
+.admin-dash-card p {
+  font-size: 0.85rem;
+  color: #4A5C58;
+  margin: 0;
+  line-height: 1.4;
+}

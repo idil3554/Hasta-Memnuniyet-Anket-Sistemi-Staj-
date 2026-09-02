@@ -17,10 +17,14 @@ public HomeController(ILogger<HomeController> logger, AppDbContext context)
     _context = context;
 }
 
-    public IActionResult Index()
-    {
-        return View();
-    }
+   public async Task<IActionResult> Index()
+{
+    var announcements = await _context.Announcements
+        .OrderByDescending(a => a.Date)
+        .Take(5)
+        .ToListAsync();
+    return View(announcements);
+}   
 
     public IActionResult Privacy()
     {
@@ -32,9 +36,26 @@ public HomeController(ILogger<HomeController> logger, AppDbContext context)
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
-    public async Task<IActionResult> Doktorlarimiz()
+   public async Task<IActionResult> Doktorlarimiz(string? search, int? departmentId)
 {
-    var doctors = await _context.Doctors.Include(d => d.Department).ToListAsync();
+    var query = _context.Doctors.Include(d => d.Department).AsQueryable();
+
+    if (!string.IsNullOrWhiteSpace(search))
+    {
+        query = query.Where(d => d.FullName.Contains(search));
+    }
+
+    if (departmentId.HasValue)
+    {
+        query = query.Where(d => d.DepartmentId == departmentId.Value);
+    }
+
+    var doctors = await query.ToListAsync();
+
+    ViewBag.Departments = await _context.Departments.ToListAsync();
+    ViewBag.Search = search;
+    ViewBag.SelectedDepartmentId = departmentId;
+
     return View(doctors);
 }
 }

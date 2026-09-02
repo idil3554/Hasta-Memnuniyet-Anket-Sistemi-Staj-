@@ -1,0 +1,33 @@
+@model List<HastaAnketSistemi.Models.Announcement>
+
+@{
+    ViewData["Title"] = "Duyurular";
+}
+
+<h2 class="mb-4">Duyurular</h2>
+
+<form method="post" asp-action="AddAnnouncement" class="mb-4 d-flex gap-2" style="max-width:600px;">
+    <input type="text" name="title" class="form-control" placeholder="Duyuru başlığı" required />
+    <input type="date" name="date" class="form-control" required />
+    <button type="submit" class="btn btn-primary">Ekle</button>
+</form>
+
+<table class="table table-striped" style="max-width:700px;">
+    <thead>
+        <tr><th>Tarih</th><th>Başlık</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Date.ToString("dd.MM.yyyy")</td>
+                <td>@item.Title</td>
+                <td>
+                    <form method="post" asp-action="DeleteAnnouncement" asp-route-id="@item.Id" style="display:inline;" onsubmit="return confirm('Silinsin mi?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

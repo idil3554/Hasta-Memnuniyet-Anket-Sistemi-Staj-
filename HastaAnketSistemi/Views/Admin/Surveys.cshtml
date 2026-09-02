@@ -13,36 +13,26 @@
     <div class="mb-2">
         <input type="text" name="description" class="form-control" placeholder="Açıklama (opsiyonel)" />
     </div>
-    <div class="mb-2">
-        <select name="departmentId" class="form-select" required>
-            <option value="">Bölüm seçin</option>
-            @foreach (var dept in (List<HastaAnketSistemi.Models.Department>)ViewBag.Departments)
-            {
-                <option value="@dept.Id">@dept.Name</option>
-            }
-        </select>
-    </div>
     <button type="submit" class="btn btn-primary">Anket Oluştur</button>
 </form>
 
 <table class="table table-striped">
     <thead>
-        <tr><th>Başlık</th><th>Bölüm</th><th>Durum</th><th></th></tr>
+        <tr><th>Başlık</th><th>Durum</th><th></th></tr>
     </thead>
     <tbody>
         @foreach (var survey in Model)
         {
             <tr>
                 <td>@survey.Title</td>
-                <td>@survey.Department?.Name</td>
                 <td>@(survey.IsActive ? "Aktif" : "Pasif")</td>
                 <td>
-    <a class="btn btn-sm btn-secondary" asp-action="SurveyDetail" asp-route-id="@survey.Id">Soruları Yönet</a>
-    <a class="btn btn-sm btn-outline-primary" asp-action="EditSurvey" asp-route-id="@survey.Id">Düzenle</a>
-    <form method="post" asp-action="DeleteSurvey" asp-route-id="@survey.Id" style="display:inline;" onsubmit="return confirm('Bu anketi silmek istediğinize emin misiniz? Tüm soruları ve yanıtları da silinecek.');">
-        <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
-    </form>
-</td>
+                    <a class="btn btn-sm btn-secondary" asp-action="SurveyDetail" asp-route-id="@survey.Id">Soruları Yönet</a>
+                    <a class="btn btn-sm btn-outline-primary" asp-action="EditSurvey" asp-route-id="@survey.Id">Düzenle</a>
+                    <form method="post" asp-action="DeleteSurvey" asp-route-id="@survey.Id" style="display:inline;" onsubmit="return confirm('Bu anketi silmek istediğinize emin misiniz? Tüm soruları ve yanıtları da silinecek.');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                    </form>
+                </td>
             </tr>
         }
     </tbody>

@@ -20,5 +20,6 @@ namespace HastaAnketSistemi.Data
         public DbSet<Answer> Answers { get; set; }
 
         public DbSet<Patient> Patients { get; set; }
+        public DbSet<Announcement> Announcements { get; set; }
     }
 }

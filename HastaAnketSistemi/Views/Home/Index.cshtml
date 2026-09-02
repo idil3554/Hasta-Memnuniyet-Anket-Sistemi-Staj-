@@ -1,4 +1,5 @@
-﻿@{
+﻿@model List<HastaAnketSistemi.Models.Announcement>
+@{
     ViewData["Title"] = "Ana Sayfa";
 }
 
@@ -84,4 +85,23 @@
             <p>Ekibimiz, güncel bilimsel yaklaşımları takip ederek güvenilir, erişilebilir ve <strong>sistemli</strong> bir sağlık süreci sağlamaya odaklanır.</p>
         </div>
     </div>
+    <div class="announcements-section">
+    <h2 class="mb-4">Duyurular</h2>
+    <div class="announcement-list">
+        @foreach (var item in Model)
+        {
+            <div class="announcement-item">
+                <div class="announcement-date">
+                    <span class="announcement-day">@item.Date.ToString("dd")</span>
+                    <span class="announcement-month">@item.Date.ToString("MMM", new System.Globalization.CultureInfo("tr-TR"))</span>
+                </div>
+                <div class="announcement-title">@item.Title</div>
+            </div>
+        }
+        @if (!Model.Any())
+        {
+            <p class="text-muted">Henüz duyuru yok.</p>
+        }
+    </div>
+</div>
 </div>

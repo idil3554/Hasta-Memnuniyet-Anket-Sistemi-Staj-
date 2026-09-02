@@ -30,6 +30,10 @@ build_property._RazorSourceGeneratorDebug =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Admin/Announcements.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQW5ub3VuY2VtZW50cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Admin/Departments.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGVwYXJ0bWVudHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
@@ -52,10 +56,6 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Admin/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Admin/QrKod.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUXJLb2QuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/busez/Music/Hasta-Memnuniyet-Anket-Sistemi-Staj-/HastaAnketSistemi/Views/Admin/Sonuclar.cshtml]

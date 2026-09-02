@@ -115,7 +115,7 @@ public async Task<IActionResult> Surveys()
 }
 
 [HttpPost]
-public async Task<IActionResult> AddSurvey(string title, string description, int departmentId)
+public async Task<IActionResult> AddSurvey(string title, string description)
 {
     if (!string.IsNullOrWhiteSpace(title))
     {
@@ -123,7 +123,6 @@ public async Task<IActionResult> AddSurvey(string title, string description, int
         {
             Title = title,
             Description = description,
-            DepartmentId = departmentId,
             IsActive = true
         });
         await _context.SaveChangesAsync();
@@ -226,24 +225,6 @@ public async Task<IActionResult> Sonuclar()
 
     return View();
 }
-public IActionResult QrKod()
-{
-    string url = $"{Request.Scheme}://{Request.Host}/Anket/Doldur";
-    ViewBag.AnketUrl = url;
-    return View();
-}
-
-public IActionResult QrKodResmi()
-{
-    string url = $"{Request.Scheme}://{Request.Host}/Anket/Doldur";
-
-    using var qrGenerator = new QRCoder.QRCodeGenerator();
-    using var qrCodeData = qrGenerator.CreateQrCode(url, QRCoder.QRCodeGenerator.ECCLevel.Q);
-    var qrCode = new QRCoder.PngByteQRCode(qrCodeData);
-    byte[] qrCodeBytes = qrCode.GetGraphic(20);
-
-    return File(qrCodeBytes, "image/png");
-}
 
 public async Task<IActionResult> Hastalar()
 {
@@ -278,14 +259,13 @@ public async Task<IActionResult> EditSurvey(int id)
 }
 
 [HttpPost]
-public async Task<IActionResult> EditSurvey(int id, string title, string description, int departmentId, bool isActive)
+public async Task<IActionResult> EditSurvey(int id, string title, string description, bool isActive)
 {
     var survey = await _context.Surveys.FindAsync(id);
     if (survey == null) return NotFound();
 
     survey.Title = title;
     survey.Description = description;
-    survey.DepartmentId = departmentId;
     survey.IsActive = isActive;
 
     await _context.SaveChangesAsync();
@@ -326,6 +306,34 @@ public async Task<IActionResult> EditQuestion(int id, string text, QuestionType 
 
     await _context.SaveChangesAsync();
     return RedirectToAction("SurveyDetail", new { id = question.SurveyId });
+}
+public async Task<IActionResult> Announcements()
+{
+    var announcements = await _context.Announcements.OrderByDescending(a => a.Date).ToListAsync();
+    return View(announcements);
+}
+
+[HttpPost]
+public async Task<IActionResult> AddAnnouncement(string title, DateTime date)
+{
+    if (!string.IsNullOrWhiteSpace(title))
+    {
+        _context.Announcements.Add(new Announcement { Title = title, Date = date });
+        await _context.SaveChangesAsync();
+    }
+    return RedirectToAction("Announcements");
+}
+
+[HttpPost]
+public async Task<IActionResult> DeleteAnnouncement(int id)
+{
+    var item = await _context.Announcements.FindAsync(id);
+    if (item != null)
+    {
+        _context.Announcements.Remove(item);
+        await _context.SaveChangesAsync();
+    }
+    return RedirectToAction("Announcements");
 }
     }
     

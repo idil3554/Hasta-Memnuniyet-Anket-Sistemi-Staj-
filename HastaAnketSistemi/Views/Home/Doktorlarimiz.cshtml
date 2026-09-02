@@ -6,6 +6,27 @@
 
 <h2 class="mb-4">Doktorlarımız</h2>
 
+
+<form method="get" class="mb-4 d-flex gap-2 flex-wrap" style="max-width:600px;">
+    <input type="text" name="search" class="form-control" placeholder="Doktor adı ara..." value="@ViewBag.Search" style="max-width:250px;" />
+    <select name="departmentId" class="form-select" style="max-width:250px;">
+        <option value="">Tüm bölümler</option>
+        @foreach (var dept in (List<HastaAnketSistemi.Models.Department>)ViewBag.Departments)
+        {
+            if (ViewBag.SelectedDepartmentId != null && (int)ViewBag.SelectedDepartmentId == dept.Id)
+            {
+                <option value="@dept.Id" selected>@dept.Name</option>
+            }
+            else
+            {
+                <option value="@dept.Id">@dept.Name</option>
+            }
+        }
+    </select>
+    <button type="submit" class="btn btn-primary">Filtrele</button>
+    <a asp-action="Doktorlarimiz" class="btn btn-outline-secondary">Temizle</a>
+</form>
+
 <div class="doctor-grid">
     @foreach (var doc in Model)
     {
