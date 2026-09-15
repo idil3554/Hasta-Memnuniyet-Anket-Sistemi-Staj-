@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HastaAnketSistemi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c618a5c981d72f3a936181ae81e3656f9048f22d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+46b687695558884a0ac1758873d71e92e9a75fad")]
 [assembly: System.Reflection.AssemblyProductAttribute("HastaAnketSistemi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HastaAnketSistemi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -9,6 +9,16 @@
 
 <h4 class="mt-4">Sorular</h4>
 
+
+<form method="get" asp-action="SurveyDetail" asp-route-id="@Model.Id" class="mb-3 d-flex gap-2" style="max-width:400px;">
+    <input type="text" name="search" class="form-control" placeholder="Soru metninde ara..." value="@ViewBag.Search" />
+    <button type="submit" class="btn btn-secondary">Ara</button>
+    @if (!string.IsNullOrWhiteSpace((string)ViewBag.Search))
+    {
+        <a asp-action="SurveyDetail" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Temizle</a>
+    }
+</form>
+
 <table class="table table-striped" style="max-width:700px;">
     <thead>
         <tr><th>#</th><th>Soru</th><th>Tip</th><th>Zorunlu</th></tr>
@@ -21,12 +31,18 @@
                 <td>@q.Text</td>
                 <td>@q.Type</td>
                 <td>@(q.IsRequired ? "Evet" : "Hayır")</td>
-                <td>
-                    <a class="btn btn-sm btn-outline-primary" asp-action="EditQuestion" asp-route-id="@q.Id">Düzenle</a>
-                    <form method="post" asp-action="DeleteQuestion" asp-route-id="@q.Id" asp-route-surveyId="@Model.Id" style="display:inline;" onsubmit="return confirm('Bu soruyu silmek istediğinize emin misiniz?');">
-                        <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
-                    </form>
-                </td>
+               <td>
+    <form method="post" asp-action="MoveQuestionUp" asp-route-id="@q.Id" asp-route-surveyId="@Model.Id" style="display:inline;">
+        <button type="submit" class="btn btn-sm btn-outline-secondary" title="Yukarı taşı">↑</button>
+    </form>
+    <form method="post" asp-action="MoveQuestionDown" asp-route-id="@q.Id" asp-route-surveyId="@Model.Id" style="display:inline;">
+        <button type="submit" class="btn btn-sm btn-outline-secondary" title="Aşağı taşı">↓</button>
+    </form>
+    <a class="btn btn-sm btn-outline-primary" asp-action="EditQuestion" asp-route-id="@q.Id">Düzenle</a>
+    <form method="post" asp-action="DeleteQuestion" asp-route-id="@q.Id" asp-route-surveyId="@Model.Id" style="display:inline;" onsubmit="return confirm('Bu soruyu silmek istediğinize emin misiniz?');">
+        <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+    </form>
+</td>
             </tr>
         }
     </tbody>

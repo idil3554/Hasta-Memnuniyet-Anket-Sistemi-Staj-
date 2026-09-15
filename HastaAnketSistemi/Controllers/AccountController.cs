@@ -34,7 +34,7 @@ public async Task<IActionResult> Login(string email, string password)
         }
         if (user != null && await _userManager.IsInRoleAsync(user, "Doktor"))
         {
-            return RedirectToAction("Index", "Doktor"); // henüz yazmadık, birazdan yazacağız
+            return RedirectToAction("Index", "Doktor"); 
         }
 
         return RedirectToAction("Index", "Home");

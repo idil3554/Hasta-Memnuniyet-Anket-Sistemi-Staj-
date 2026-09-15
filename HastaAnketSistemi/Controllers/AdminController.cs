@@ -130,7 +130,7 @@ public async Task<IActionResult> AddSurvey(string title, string description)
     return RedirectToAction("Surveys");
 }
 
-public async Task<IActionResult> SurveyDetail(int id)
+public async Task<IActionResult> SurveyDetail(int id, string? search)
 {
     var survey = await _context.Surveys
         .Include(s => s.Questions)
@@ -138,6 +138,14 @@ public async Task<IActionResult> SurveyDetail(int id)
 
     if (survey == null) return NotFound();
 
+    if (!string.IsNullOrWhiteSpace(search))
+    {
+        survey.Questions = survey.Questions
+            .Where(q => q.Text.Contains(search, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+
+    ViewBag.Search = search;
     return View(survey);
 }
 
@@ -335,6 +343,49 @@ public async Task<IActionResult> DeleteAnnouncement(int id)
     }
     return RedirectToAction("Announcements");
 }
+[HttpPost]
+public async Task<IActionResult> MoveQuestionUp(int id, int surveyId)
+{
+    var question = await _context.Questions.FindAsync(id);
+    if (question == null) return NotFound();
+
+    var previous = await _context.Questions
+        .Where(q => q.SurveyId == surveyId && q.OrderIndex < question.OrderIndex)
+        .OrderByDescending(q => q.OrderIndex)
+        .FirstOrDefaultAsync();
+
+    if (previous != null)
+    {
+        (question.OrderIndex, previous.OrderIndex) = (previous.OrderIndex, question.OrderIndex);
+        await _context.SaveChangesAsync();
+    }
+
+    return RedirectToAction("SurveyDetail", new { id = surveyId });
+}
+
+[HttpPost]
+public async Task<IActionResult> MoveQuestionDown(int id, int surveyId)
+{
+    var question = await _context.Questions.FindAsync(id);
+    if (question == null) return NotFound();
+
+    var next = await _context.Questions
+        .Where(q => q.SurveyId == surveyId && q.OrderIndex > question.OrderIndex)
+        .OrderBy(q => q.OrderIndex)
+        .FirstOrDefaultAsync();
+
+    if (next != null)
+    {
+        (question.OrderIndex, next.OrderIndex) = (next.OrderIndex, question.OrderIndex);
+        await _context.SaveChangesAsync();
+    }
+
+    return RedirectToAction("SurveyDetail", new { id = surveyId });
+}
     }
     
+
+    
 }
+
+
